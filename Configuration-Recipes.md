@@ -2,7 +2,7 @@ A place for the community to share configurations.
 
 ## Table Of Contents
 - [Input Callbacks](#input-callbacks)
-
+- [ Make selection start at the second index](#make-selection-start-at-the-second-index)
 
 ## Input Callbacks
 
@@ -31,4 +31,12 @@ extensions = {
 		},
 	},
 })
+```
+
+## Make selection start at the second index
+
+This is useful when you want to use file browser in normal mode and navigate as if you are in lf, ranger or nnn.
+
+```bash 
+Telescope file_browser default_selection_index=2
 ```
