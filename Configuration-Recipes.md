@@ -1,11 +1,12 @@
 A place for the community to share configurations.
 
 ## Table Of Contents
-- [Actions] (#actions)
+- [Actions](#actions)
 - [Input Callbacks](#input-callbacks)
 - [Make selection start at the second index](#make-selection-start-at-the-second-index)
 
 ## Actions
+
 ### `live_grep` only within current path or multi-selected files
 ```lua
 local fb_utils = require("telescope._extensions.file_browser.utils")
