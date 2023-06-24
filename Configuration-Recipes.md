@@ -10,6 +10,7 @@ A place for the community to share configurations.
 ### `live_grep` only within current path or multi-selected files
 ```lua
 local fb_utils = require("telescope._extensions.file_browser.utils")
+local action_state = require("telescope.actions.state")
 
 require("telescope").setup({
   extensions = {
@@ -17,8 +18,12 @@ require("telescope").setup({
       mappings = {
         ["i"] = {
           ["<A-g>"] = function(prompt_bufnr)
-            local selections = fb_utils.get_selected_files(prompt_bufnr)
+            local selections = fb_utils.get_selected_files(prompt_bufnr, false)
             local search_dirs = vim.tbl_map(function(path) return path:absolute() end, selections)
+            if vim.tbl_isempty(search_dirs) then
+              local current_finder = action_state.get_current_picker(prompt_bufnr).finder
+              search_dirs = { current_finder.path }
+            end
             actions.close(prompt_bufnr)
             require("telescope.builtin").live_grep({ search_dirs = search_dirs })
           end,
@@ -27,6 +32,7 @@ require("telescope").setup({
     },
   },
 })
+
 ```
 
 ### Toggle between cwd and current (non-telescope) buffer path
